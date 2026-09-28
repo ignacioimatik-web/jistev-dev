@@ -28,13 +28,6 @@ const concepts = [
     ring: "border-cyan-500/30",
   },
   {
-    icon: "🛡️", title: "Escudo Digital Familiar", tagline: "Protección infantil en 2 capas",
-    idea: "Operador de internet con protección digital integrada. Protección de menores en 2 capas: DNS de protección + control parental, con configurador guiado paso a paso para cualquier familia, adaptado a cada dispositivo y a la edad de los hijos. UI premium.",
-    domains: ["Next.js 16", "Tailwind 4", "Framer Motion"], repo: "https://github.com/ignacioimatik-web/escudo-digital-landing",
-    bg: "/proj-bg/p4.jpg",
-    ring: "border-sky-500/30",
-  },
-  {
     icon: "🛡️", title: "HuellaZero", tagline: "Recuperar tu huella digital",
     idea: "App de privacidad digital: escáner de brechas, catálogo de servicios, checklist y dashboard. Escanea tu exposición online y automatiza el borrado con métodos progresivos, con una puntuación de privacidad para que cualquiera recupere el control de sus datos.",
     domains: ["TypeScript", "Privacy", "Dashboard"], repo: "https://github.com/ignacioimatik-web/huellazero",
@@ -47,13 +40,6 @@ const concepts = [
     domains: ["Next.js 16", "TypeScript", "Security"], repo: "https://github.com/ignacioimatik-web/ASP-10",
     bg: "/proj-bg/p6.jpg",
     ring: "border-red-500/30",
-  },
-  {
-    icon: "🖥️", title: "NovaTerm", tagline: "Terminal SSH self-hosted, estilo Termius",
-    idea: "Terminal SSH self-hosted, sin nube ajena. Multi-ventana con túnel WebSocket, SFTP integrado y port forwarding (local, remoto, SOCKS5). Tus hosts, claves y sesiones viven en tu propia infraestructura, con layout persistente.",
-    domains: ["Next.js", "WebSocket", "SFTP", "SQLite"], repo: "https://github.com/ignacioimatik-web/novaterm",
-    bg: "/proj-bg/p7.jpg",
-    ring: "border-blue-500/30",
   },
   {
     icon: "🔭", title: "AstroLab", tagline: "El RC-Astro casero",
