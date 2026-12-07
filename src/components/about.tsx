@@ -46,11 +46,16 @@ export function About() {
     <SectionWrapper id="about">
       <SectionHeading label="sobre-mi" title="De la idea al producto." />
 
-      <div className="mb-12 max-w-2xl text-left">
-        <p className="text-lg leading-relaxed text-zinc-400">
-          Me muevo cómodo entre frontend y backend. Código limpio, decisiones
-          pragmáticas y desde 2024 IA en cada proyecto.
+      <div className="mb-12 grid max-w-4xl gap-6 text-left md:grid-cols-[1fr_auto] md:items-end">
+        <p className="text-xl leading-relaxed text-zinc-300 sm:text-2xl">
+          Me muevo cómodo entre <span className="text-orange-400">frontend</span> y{" "}
+          <span className="text-orange-400">backend</span>. Código limpio,
+          decisiones pragmáticas y desde 2024 IA en cada proyecto.
         </p>
+        <div className="flex gap-6 font-mono text-xs text-zinc-500">
+          <div><div className="text-2xl text-cyan-400">2-4</div>semanas a MVP</div>
+          <div><div className="text-2xl text-cyan-400">2024</div>IA en producción</div>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -61,7 +66,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.06, duration: 0.35, ease: EASE_OUT }}
-            className="group relative min-h-[220px] rounded-[14px] border border-line bg-card/60 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-orange-500/50"
+            className="glow-card group relative min-h-[240px] rounded-[14px] border border-line bg-card/60 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-orange-500/50"
             data-title={h.tipTitle}
             data-body={h.tipBody}
             data-tags={h.tags.join(", ")}
@@ -75,7 +80,19 @@ export function About() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/25" />
             </div>
-            <div className="relative z-10 flex h-full min-h-[220px] flex-col justify-end p-6">
+            <div className="relative z-10 flex h-full min-h-[240px] flex-col justify-end p-6">
+              <div className="mb-auto flex items-start justify-between gap-3 pb-6">
+                <span className="font-mono text-xs text-cyan-400">
+                  {String(i + 1).padStart(2, "0")} /
+                </span>
+                <div className="flex flex-wrap justify-end gap-1.5">
+                  {h.tags.slice(0, 3).map((t) => (
+                    <span key={t} className="rounded-full border border-line/70 bg-subtle/50 px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
               <h3 className="mb-2 text-lg font-semibold">{h.title}</h3>
               <p className="text-sm leading-relaxed text-zinc-400">{h.desc}</p>
             </div>
@@ -89,13 +106,21 @@ export function About() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4, delay: 0.3, ease: EASE_OUT }}
-        className="mx-auto mt-14 max-w-2xl rounded-xl border border-line bg-card/50 p-5 text-center"
+        className="mt-14 rounded-xl border border-line bg-card/50 p-6 sm:p-8"
       >
-        <p className="text-sm leading-relaxed text-zinc-500">
-          No pego APIs sin entender el negocio. No dirijo equipos sin saber
-          escribir el código. No imagino productos que no pueda construir.
-          Esa es la diferencia.
-        </p>
+        <ul className="space-y-2 font-mono text-sm text-zinc-400">
+          {[
+            "No pego APIs sin entender el negocio.",
+            "No dirijo equipos sin saber escribir el código.",
+            "No imagino productos que no pueda construir.",
+          ].map((t) => (
+            <li key={t} className="flex gap-3">
+              <span className="text-cyan-400">$</span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-lg font-semibold text-orange-400">Esa es la diferencia.</p>
       </motion.div>
     </SectionWrapper>
   );
