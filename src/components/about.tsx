@@ -1,10 +1,45 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
 import { SectionWrapper, SectionHeading } from "@/components/section-wrapper";
 import { aboutHighlights } from "@/lib/data";
+
+/** Vídeo corto en bucle, mudo; solo reproduce visible y sin reduced-motion/ahorro de datos. Si no, queda el póster (imagen). */
+function CardMedia({ img, alt }: { img: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const video = img.replace(/\.jpg$/, ".mp4");
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || conn?.saveData) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!v.getAttribute("src")) v.src = video;
+          v.play().catch(() => {});
+        } else v.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [video]);
+  return (
+    <video
+      ref={ref}
+      muted
+      loop
+      playsInline
+      preload="none"
+      poster={img}
+      aria-label={alt}
+      className="absolute inset-0 h-full w-full object-cover opacity-40 transition-opacity duration-300 group-hover:opacity-55"
+    />
+  );
+}
 
 const highlights = [
   {
@@ -72,12 +107,7 @@ export function About() {
             data-tags={h.tags.join(", ")}
           >
             <div className="absolute inset-0 overflow-hidden rounded-[14px]">
-              <img
-                src={h.img}
-                alt={h.title}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover opacity-40 transition-opacity duration-300 group-hover:opacity-55"
-              />
+              <CardMedia img={h.img} alt={h.title} />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/25" />
             </div>
             <div className="relative z-10 flex h-full min-h-[240px] flex-col justify-end p-6">
