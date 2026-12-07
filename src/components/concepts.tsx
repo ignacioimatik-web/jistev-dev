@@ -81,7 +81,7 @@ export function Concepts() {
               transition={{ delay: (i % 6) * 0.05, duration: 0.35, ease: EASE_OUT }}
               layout
               onClick={() => setActive(isOpen ? null : i)}
-              className={`group relative min-h-[210px] cursor-pointer overflow-hidden rounded-[14px] border p-5 transition-[transform,border-color] duration-200 ${
+              className={`glow-card group relative min-h-[210px] cursor-pointer overflow-hidden rounded-[14px] border p-5 transition-[transform,border-color] duration-200 ${
                 isOpen ? c.ring : "border-line hover:border-muted/50"
               }`}
             >

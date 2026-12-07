@@ -166,3 +166,22 @@ button:disabled {
   padding: 2px 8px;
   border-radius: 5px;
 }
+
+/* Foco que sigue al cursor en tarjetas (cian = lectura, muy sutil) */
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.10), transparent 70%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .glow-card:hover::after { opacity: 1; }
+}
+
+/* Cursor parpadeante del hero */
+@keyframes caret-blink { 50% { opacity: 0; } }
+.caret { display: inline-block; width: 0.55ch; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--color-accent2); animation: caret-blink 1.1s steps(1) infinite; }

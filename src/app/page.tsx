@@ -9,11 +9,13 @@ import { Services } from "@/components/services";
 import { FAQ } from "@/components/faq";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { Effects } from "@/components/effects";
 import { TooltipProvider } from "@/components/tooltip-provider";
 
 export default function Home() {
   return (
     <>
+      <Effects />
       <TooltipProvider />
       <Nav />
       <main>

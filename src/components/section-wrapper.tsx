@@ -48,6 +48,14 @@ export function SectionHeading({
       <h2 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-[40px]">
         {title}
       </h2>
+      <motion.span
+        aria-hidden
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, delay: 0.25, ease: EASE_OUT }}
+        className="mt-5 block h-[2px] w-16 origin-left bg-orange-500"
+      />
     </motion.div>
   );
 }

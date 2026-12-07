@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import { EASE_OUT } from "@/lib/motion";
 
@@ -11,11 +12,43 @@ const stats = [
   { n: "Full", l: "De casa al deploy" },
 ];
 
+function CountUp({ value }: { value: string }) {
+  const m = value.match(/^(\d+)(.*)$/);
+  const [n, setN] = useState(m ? 0 : null);
+  useEffect(() => {
+    if (!m) return;
+    const c = animate(0, parseInt(m[1], 10), {
+      duration: 1.4,
+      delay: 0.8,
+      ease: EASE_OUT,
+      onUpdate: (v) => setN(Math.round(v)),
+    });
+    return () => c.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (!m) return <>{value}</>;
+  return <>{n}{m[2]}</>;
+}
+
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.15]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-6%"]);
+  const rx = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
+  const ry = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 8);
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
+  };
   return (
-    <section className="relative flex min-h-[100dvh] flex-col overflow-hidden">
+    <section ref={ref} onPointerMove={onMove} className="relative flex min-h-[100dvh] flex-col overflow-hidden">
       {/* Video Background */}
-      <video
+      <motion.video
+        style={{ y: videoY, scale: videoScale }}
         autoPlay
         muted
         loop
@@ -24,7 +57,7 @@ export function Hero() {
         className="absolute inset-0 z-0 h-full w-full object-cover"
       >
         <source src="/hero-bg-zenit.mp4" type="video/mp4" />
-      </video>
+      </motion.video>
 
       {/* Dark overlay para legibilidad */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/85 via-background/70 to-background/95" />
@@ -33,7 +66,7 @@ export function Hero() {
       <div className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-orange-600/8 blur-[140px]" />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pt-28 pb-14">
+      <motion.div style={{ y: contentY }} className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pt-28 pb-14">
         <div className="grid items-center gap-10 md:grid-cols-[1.4fr_0.6fr]">
           <div>
             <motion.span
@@ -109,6 +142,7 @@ export function Hero() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.4, ease: EASE_OUT }}
+            style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
             className="hidden overflow-hidden rounded-[14px] border border-line bg-subtle font-mono text-xs leading-relaxed text-[#9fb0c3] md:block"
           >
             <div className="flex gap-1.5 border-b border-line bg-background px-3.5 py-3">
@@ -131,7 +165,7 @@ export function Hero() {
               <br />
               <span className="text-orange-300">if</span> (teInteresa) {"{"}
               <br />
-              &nbsp;&nbsp;hablemos();
+              &nbsp;&nbsp;hablemos();<span className="caret" />
               <br />
               {"}"}
             </div>
@@ -148,7 +182,7 @@ export function Hero() {
           {stats.map((s) => (
             <div key={s.l} className="text-left">
               <div className="font-mono text-[28px] font-medium text-cyan-400">
-                {s.n}
+                <CountUp value={s.n} />
               </div>
               <div className="mt-1 text-xs uppercase tracking-wider text-zinc-500">
                 {s.l}
@@ -156,7 +190,7 @@ export function Hero() {
             </div>
           ))}
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
