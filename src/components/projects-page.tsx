@@ -23,7 +23,7 @@ const chip: Record<ProjectStatus, string> = {
 function StatusChip({ status }: { status: ProjectStatus }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${chip[status]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[6px] border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${chip[status]}`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
       {statusLabel[status]}
