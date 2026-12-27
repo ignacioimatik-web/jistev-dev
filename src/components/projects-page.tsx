@@ -118,6 +118,10 @@ function FeaturedCard({
         ) : (
           <Panel project={project} />
         )}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+          aria-hidden
+        />
         <div className="absolute left-4 top-4">
           <StatusChip status={project.status} />
         </div>
@@ -161,6 +165,10 @@ function GridCard({ project, index }: { project: Project; index: number }) {
         ) : (
           <Panel project={project} />
         )}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+          aria-hidden
+        />
         <div className="absolute left-3 top-3">
           <StatusChip status={project.status} />
         </div>
