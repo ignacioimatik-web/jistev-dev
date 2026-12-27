@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { EASE_OUT } from "@/lib/motion";
 import {
   featuredProjects,
+  projects,
   gridProjects,
   projectStats,
   statusLabel,
@@ -35,27 +36,24 @@ function Panel({ project }: { project: Project }) {
     <div
       className="relative flex h-full w-full items-center justify-center overflow-hidden"
       style={{
-        background: `radial-gradient(120% 100% at 20% 0%, ${project.accent ?? "#28303c"} 0%, #191d25 70%)`,
+        background: `radial-gradient(120% 100% at 20% 0%, ${project.accent ?? "#28303c"} 0%, #191d25 72%)`,
       }}
       aria-hidden
     >
       <div
-        className="absolute inset-0 opacity-[0.18]"
+        className="absolute inset-0 opacity-[0.16]"
         style={{
           backgroundImage:
             "linear-gradient(to right, #ffffff14 1px, transparent 1px), linear-gradient(to bottom, #ffffff14 1px, transparent 1px)",
           backgroundSize: "44px 44px",
         }}
       />
-      <div className="relative flex flex-col items-center gap-3 px-6 text-center">
-        <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400">
-          digitalcode
+      <div className="relative flex flex-col items-center gap-4">
+        <span className="flex h-14 w-14 items-center justify-center rounded-[12px] border border-white/15 bg-white/[0.04] font-mono text-lg font-bold text-zinc-200">
+          {project.name.charAt(0)}
         </span>
-        <span className="text-2xl font-bold tracking-tight text-zinc-200">
+        <span className="text-lg font-semibold tracking-tight text-zinc-300">
           {project.name}
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-          {statusLabel[project.status]}
         </span>
       </div>
     </div>
@@ -280,6 +278,31 @@ export function ProjectsPage() {
                 </div>
               ))}
             </motion.dl>
+
+            <motion.aside
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="pointer-events-none absolute right-0 top-3 hidden w-52 lg:block"
+              aria-hidden
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
+                índice
+              </p>
+              <ul className="mt-4 space-y-1.5 border-l border-line/70 pl-4">
+                {projects.map((project, i) => (
+                  <li
+                    key={project.id}
+                    className="flex items-baseline gap-3 font-mono text-[11px] text-zinc-500"
+                  >
+                    <span className="text-zinc-700">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{project.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.aside>
           </div>
         </section>
 

@@ -131,6 +131,7 @@ export const projects: Project[] = [
     linkLabel: "encuesta.paravel.es",
     status: "publico",
     tags: ["Utilidad", "Formularios", "Datos"],
+    image: "/proyectos/encuesta.jpg",
     accent: "#2a2340",
   },
   {
