@@ -118,18 +118,15 @@ function FeaturedCard({
         ) : (
           <Panel project={project} />
         )}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
-          aria-hidden
-        />
-        <div className="absolute left-4 top-4">
-          <StatusChip status={project.status} />
-        </div>
+
       </div>
       <div className="flex flex-col p-6 sm:p-7">
-        <h3 className="text-xl font-semibold tracking-tight text-foreground">
-          {project.name}
-        </h3>
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-xl font-semibold tracking-tight text-foreground">
+            {project.name}
+          </h3>
+          <StatusChip status={project.status} />
+        </div>
         <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan-400">
           {project.tagline}
         </p>
@@ -165,18 +162,15 @@ function GridCard({ project, index }: { project: Project; index: number }) {
         ) : (
           <Panel project={project} />
         )}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
-          aria-hidden
-        />
-        <div className="absolute left-3 top-3">
-          <StatusChip status={project.status} />
-        </div>
+
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-base font-semibold tracking-tight text-foreground">
-          {project.name}
-        </h3>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-base font-semibold tracking-tight text-foreground">
+            {project.name}
+          </h3>
+          <StatusChip status={project.status} />
+        </div>
         <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-cyan-400">
           {project.tagline}
         </p>
