@@ -11,6 +11,7 @@ const navLinks = [
   { href: "#conceptos", label: "conceptos" },
   { href: "#metodo", label: "metodo" },
   { href: "#skills", label: "stack" },
+  { href: "/proyectos", label: "proyectos" },
   { href: "#contacto", label: "contacto" },
 ];
 
