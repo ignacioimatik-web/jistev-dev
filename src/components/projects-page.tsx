@@ -208,12 +208,12 @@ export function ProjectsPage() {
               inicio
             </Link>
             <span className="hidden h-4 w-px bg-line/60 sm:inline-block" aria-hidden />
-            <a
+            <Link
               href="/#contacto"
               className="rounded-[8px] border border-line px-4 py-2 text-[13px] text-zinc-200 transition-colors hover:border-orange-500 hover:text-orange-400"
             >
               $ hablemos
-            </a>
+            </Link>
           </div>
         </div>
       </nav>
@@ -369,12 +369,12 @@ export function ProjectsPage() {
                 en una página.
               </p>
             </div>
-            <a
+            <Link
               href="/#contacto"
               className="inline-flex shrink-0 items-center gap-2 rounded-[10px] bg-orange-600 px-6 py-3.5 font-mono text-sm text-white transition-colors hover:bg-orange-700"
             >
               $ escribir
-            </a>
+            </Link>
           </div>
         </section>
       </main>
