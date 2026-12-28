@@ -76,8 +76,6 @@ export const projects: Project[] = [
     tagline: "Control financiero para empresas",
     description:
       "Plataforma de control externo: cuentas plurianuales, ratios, tesorería semanal, objetivos y cartera de empresas. El acceso es privado, con cuenta de Google.",
-    url: "https://contaclic.vercel.app",
-    linkLabel: "contaclic.vercel.app",
     status: "privado",
     tags: ["Producto", "Next.js", "Supabase"],
     accent: "#1b3f2f",
@@ -140,8 +138,6 @@ export const projects: Project[] = [
     tagline: "Escritorio y Descargas en orden",
     description:
       "Ordena los archivos de varios Macs por tipo y fecha de llegada, con reglas propias. Uso personal, acceso con PIN.",
-    url: "https://dev.digitalcode.es",
-    linkLabel: "dev.digitalcode.es",
     status: "privado",
     tags: ["Herramienta", "macOS", "Automatización"],
     accent: "#1d3b38",
@@ -152,8 +148,6 @@ export const projects: Project[] = [
     tagline: "Descarga, etiqueta y archiva podcasts",
     description:
       "Pipeline que sigue los programas suscritos, descarga los episodios nuevos y los deja ordenados y etiquetados. Acceso con contraseña.",
-    url: "https://podcast-pipeline-drab.vercel.app",
-    linkLabel: "podcast-pipeline-drab.vercel.app",
     status: "privado",
     tags: ["Herramienta", "Node", "Automatización"],
     accent: "#2a2340",
@@ -164,8 +158,6 @@ export const projects: Project[] = [
     tagline: "Coordinación sanitaria rural",
     description:
       "Acceso por perfiles para el equipo de un centro de salud: medicina, enfermería, gestión y biometría, en castellano y valenciano.",
-    url: "https://zbs-forcall.vercel.app",
-    linkLabel: "zbs-forcall.vercel.app",
     status: "privado",
     tags: ["Cliente", "Web", "Roles"],
     accent: "#243a4d",
