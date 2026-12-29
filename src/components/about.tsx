@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { SectionWrapper, SectionHeading } from "@/components/section-wrapper";
+import { Lift } from "@/components/ui/lift";
 import { aboutHighlights } from "@/lib/data";
 
 /** Vídeo corto en bucle, mudo; solo reproduce visible y sin reduced-motion/ahorro de datos. Si no, queda el póster (imagen). */
@@ -101,31 +103,41 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.06, duration: 0.35, ease: EASE_OUT }}
-            className="glow-card group relative min-h-[240px] rounded-[14px] border border-line bg-card/60 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-orange-500/50"
-            data-title={h.tipTitle}
-            data-body={h.tipBody}
-            data-tags={h.tags.join(", ")}
           >
-            <div className="absolute inset-0 overflow-hidden rounded-[14px]">
-              <CardMedia img={h.img} alt={h.title} />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/25" />
-            </div>
-            <div className="relative z-10 flex h-full min-h-[240px] flex-col justify-end p-6">
-              <div className="mb-auto flex items-start justify-between gap-3 pb-6">
-                <span className="font-mono text-xs text-cyan-400">
-                  {String(i + 1).padStart(2, "0")} /
-                </span>
-                <div className="flex flex-wrap justify-end gap-1.5">
-                  {h.tags.slice(0, 3).map((t) => (
-                    <span key={t} className="rounded-full border border-line/70 bg-subtle/50 px-2 py-0.5 font-mono text-[10px] text-zinc-400">
-                      {t}
-                    </span>
-                  ))}
+            <Lift className="h-full">
+              {(lifted) => (
+                <div
+                  className={cn(
+                    "glow-card group relative min-h-[240px] h-full rounded-[14px] border border-line bg-card/60 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-orange-500/50",
+                    lifted && "border-orange-500/60 bg-card/85",
+                  )}
+                  data-title={h.tipTitle}
+                  data-body={h.tipBody}
+                  data-tags={h.tags.join(", ")}
+                >
+                  <div className="absolute inset-0 overflow-hidden rounded-[14px]">
+                    <CardMedia img={h.img} alt={h.title} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/25" />
+                  </div>
+                  <div className="relative z-10 flex h-full min-h-[240px] flex-col justify-end p-6">
+                    <div className="mb-auto flex items-start justify-between gap-3 pb-6">
+                      <span className="font-mono text-xs text-cyan-400">
+                        {String(i + 1).padStart(2, "0")} /
+                      </span>
+                      <div className="flex flex-wrap justify-end gap-1.5">
+                        {h.tags.slice(0, 3).map((t) => (
+                          <span key={t} className="rounded-full border border-line/70 bg-subtle/50 px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <h3 className="mb-2 text-lg font-semibold">{h.title}</h3>
+                    <p className="text-sm leading-relaxed text-zinc-400">{h.desc}</p>
+                  </div>
                 </div>
-              </div>
-              <h3 className="mb-2 text-lg font-semibold">{h.title}</h3>
-              <p className="text-sm leading-relaxed text-zinc-400">{h.desc}</p>
-            </div>
+              )}
+            </Lift>
           </motion.div>
         ))}
       </div>

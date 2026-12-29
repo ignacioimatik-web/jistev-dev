@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import { EASE_OUT } from "@/lib/motion";
+import { Odometer } from "@/components/ui/odometer";
 
 const stats = [
   { n: "12+", l: "Proyectos entregados" },
@@ -11,24 +12,6 @@ const stats = [
   { n: "2-4 sem", l: "Beta funcional" },
   { n: "Full", l: "De casa al deploy" },
 ];
-
-function CountUp({ value }: { value: string }) {
-  const m = value.match(/^(\d+)(.*)$/);
-  const [n, setN] = useState(m ? 0 : null);
-  useEffect(() => {
-    if (!m) return;
-    const c = animate(0, parseInt(m[1], 10), {
-      duration: 1.4,
-      delay: 0.8,
-      ease: EASE_OUT,
-      onUpdate: (v) => setN(Math.round(v)),
-    });
-    return () => c.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  if (!m) return <>{value}</>;
-  return <>{n}{m[2]}</>;
-}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -182,7 +165,7 @@ export function Hero() {
           {stats.map((s) => (
             <div key={s.l} className="text-left">
               <div className="font-mono text-[28px] font-medium text-cyan-400">
-                <CountUp value={s.n} />
+                <Odometer value={s.n} delay={0.85} />
               </div>
               <div className="mt-1 text-xs uppercase tracking-wider text-zinc-500">
                 {s.l}

@@ -103,6 +103,8 @@ src/
       button.tsx
       card.tsx
       input.tsx
+      lift.tsx
+      odometer.tsx
       textarea.tsx
     about.tsx
     capabilities.tsx
